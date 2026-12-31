@@ -212,18 +212,24 @@ document.addEventListener("DOMContentLoaded", () => {
     revealTargets.forEach((el) => el.classList.add("visible"));
   }
 
-  // Interactive 3D tilt on hero bottle
+  // Interactive 3D tilt on hero bottle + floating ingredient parallax
   const heroSection = document.getElementById("heroSection");
   const bottleBox = document.getElementById("bottleShowcase");
+  const floaters = document.querySelectorAll(".floater");
   if (heroSection && bottleBox) {
     heroSection.addEventListener("mousemove", (e) => {
       const rect = heroSection.getBoundingClientRect();
       const x = (e.clientX - rect.left) / rect.width - 0.5;
       const y = (e.clientY - rect.top) / rect.height - 0.5;
       bottleBox.style.transform = `perspective(700px) rotateY(${x * 16}deg) rotateX(${-y * 12}deg)`;
+      floaters.forEach((el) => {
+        const d = Number(el.getAttribute("data-depth") || 20);
+        el.style.transform = `translate(${-x * d}px, ${-y * d}px)`;
+      });
     });
     heroSection.addEventListener("mouseleave", () => {
       bottleBox.style.transform = "";
+      floaters.forEach((el) => { el.style.transform = ""; });
     });
   }
 

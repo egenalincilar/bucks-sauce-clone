@@ -85,6 +85,8 @@ function renderFlavor(index) {
     titleEl.textContent = f.name.split(" ")[0];
   }
 
+  document.documentElement.style.setProperty("--accent", f.color);
+
   const aura = document.querySelector(".hero-aura");
   if (aura) {
     aura.style.background = `radial-gradient(circle, ${f.color}48 0%, transparent 70%)`;
@@ -108,6 +110,12 @@ function renderReview(index) {
 
 document.addEventListener("DOMContentLoaded", () => {
   updateCartBadge();
+
+  // Intro curtain reveal
+  const curtain = document.getElementById("introCurtain");
+  if (curtain) {
+    setTimeout(() => curtain.classList.add("hide"), 450);
+  }
 
   // Promo close
   const promoClose = document.getElementById("promoClose");
@@ -271,6 +279,56 @@ document.addEventListener("DOMContentLoaded", () => {
       requestAnimationFrame(drawEmbers);
     }
     drawEmbers();
+
+    // Mouse trail sparkles + click burst
+    const bursts = [];
+    function spawnParticles(x, y, count, speedMul) {
+      const color = flavors[currentFlavorIndex]?.color || "#E8823A";
+      for (let i = 0; i < count; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const spd = (Math.random() * 2.5 + 0.8) * speedMul;
+        bursts.push({
+          x, y,
+          vx: Math.cos(angle) * spd,
+          vy: Math.sin(angle) * spd,
+          life: 1,
+          r: Math.random() * 3.5 + 1.5,
+          color: i % 3 === 0 ? "#F3E7CD" : color
+        });
+      }
+    }
+
+    if (heroSection) {
+      heroSection.addEventListener("mousemove", (e) => {
+        const rect = canvas.getBoundingClientRect();
+        spawnParticles(e.clientX - rect.left, e.clientY - rect.top, 2, 0.7);
+      });
+      heroSection.addEventListener("click", (e) => {
+        const rect = canvas.getBoundingClientRect();
+        spawnParticles(e.clientX - rect.left, e.clientY - rect.top, 18, 2.1);
+      });
+    }
+
+    function drawBursts() {
+      for (let i = bursts.length - 1; i >= 0; i--) {
+        const b = bursts[i];
+        b.x += b.vx;
+        b.y += b.vy;
+        b.life -= 0.032;
+        if (b.life <= 0) {
+          bursts.splice(i, 1);
+          continue;
+        }
+        ctx.beginPath();
+        ctx.arc(b.x, b.y, b.r * b.life, 0, Math.PI * 2);
+        ctx.fillStyle = b.color;
+        ctx.globalAlpha = b.life;
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+      requestAnimationFrame(drawBursts);
+    }
+    drawBursts();
   }
 
   // Hero ambient aura

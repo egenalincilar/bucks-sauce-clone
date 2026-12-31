@@ -389,6 +389,57 @@ a {
   .cursor-glow { display: none; }
 }
 
+/* Kinetic Intro Curtain */
+.intro-curtain {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at center, #26150e 0%, #110c08 75%);
+  display: grid;
+  place-items: center;
+  z-index: 999;
+  transition: transform 0.75s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.5s ease;
+}
+
+.intro-curtain.hide {
+  transform: translateY(-100%);
+  pointer-events: none;
+}
+
+.curtain-logo {
+  font-family: 'Anton', sans-serif;
+  font-size: clamp(2.8rem, 8vw, 6rem);
+  letter-spacing: 0.08em;
+  color: var(--cream);
+  text-shadow: 0 0 36px var(--accent);
+  animation: pulseLogo 0.7s ease-in-out infinite alternate;
+}
+
+@keyframes pulseLogo {
+  from { transform: scale(0.96); opacity: 0.85; }
+  to { transform: scale(1.04); opacity: 1; }
+}
+
+/* Diagonal Ribbon Ticker */
+.ribbon-strip {
+  background-color: var(--cream);
+  color: var(--bg-dark);
+  font-family: 'Anton', sans-serif;
+  font-size: 1.25rem;
+  letter-spacing: 0.08em;
+  padding: 0.65rem 0;
+  overflow: hidden;
+  white-space: nowrap;
+  transform: rotate(-1.2deg) scale(1.02);
+  margin: 0.5rem 0 2rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+}
+
+.ribbon-track {
+  display: inline-flex;
+  gap: 2rem;
+  animation: marqueeScroll 16s linear infinite;
+}
+
 .outline-text {
   font-family: 'Anton', sans-serif;
   font-size: clamp(3.5rem, 10vw, 8.5rem);

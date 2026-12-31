@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Buck's Sauce — Bold BBQ Sauces</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Top Promo Bar -->
+  <div class="promo-bar" id="promoBar">
+    <div class="promo-marquee">
+      <span>FREE SHIPPING ON ORDERS OVER $35 &bull; SMALL BATCH BBQ SAUCE &bull; NO CORN SYRUP &bull; NO SEED OILS &bull; FREE SHIPPING ON ORDERS OVER $35 &bull; SMALL BATCH BBQ SAUCE</span>
+    </div>
+    <button class="promo-close" id="promoClose" aria-label="Close announcement">&times;</button>
+  </div>
+
+  <!-- Navigation -->
+  <header class="navbar">
+    <a href="index.html" class="brand" aria-label="Buck's Sauce Home">
+      <svg class="antler-icon" viewBox="0 0 48 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M18 32C18 24 12 19 8 13C6 10 6 5 8 3M11 17C14 14 16 10 16 6M14 23C10 22 6 20 4 16" stroke="#F3E7CD" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M30 32C30 24 36 19 40 13C42 10 42 5 40 3M37 17C34 14 32 10 32 6M34 23C38 22 42 20 44 16" stroke="#F3E7CD" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+      <span class="brand-name">BUCK'S</span>
+    </a>
+
+    <div class="nav-actions">
+      <a href="shop.html" class="btn-pill btn-cream nav-cta">GET SAUCE</a>
+      <a href="shop.html" class="cart-btn" aria-label="Shopping cart">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M6 6h15l-1.5 9h-12z"/>
+          <circle cx="9" cy="20" r="1.5"/>
+          <circle cx="18" cy="20" r="1.5"/>
+          <path d="M6 6L5 3H2"/>
+        </svg>
+        <span class="cart-count" id="cartCount">0</span>
+      </a>
+      <button class="menu-btn" id="menuOpen" aria-label="Open menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <main>
+    <section class="hero" id="heroSection">
+      <div class="hero-bg-text" aria-hidden="true">
+        <span class="outline-text">SWEET &amp;</span>
+        <span class="solid-text" id="heroFlavorName">ORIGINAL</span>
+      </div>
+
+      <div class="hero-stage">
+        <button class="hero-arrow prev" id="heroPrev" aria-label="Previous flavor">&#8592;</button>
+
+        <div class="bottle-showcase" id="bottleShowcase">
+          <svg class="bottle-svg" viewBox="0 0 220 420" xmlns="http://www.w3.org/2000/svg">
+            <rect x="85" y="18" width="50" height="32" rx="6" fill="#E8823A"/>
+            <rect x="82" y="48" width="56" height="14" rx="4" fill="#2A1F18"/>
+            <path d="M84 62 L136 62 L152 135 L152 385 C152 398 142 406 128 406 L92 406 C78 406 68 398 68 385 L68 135 Z" fill="#26150E" stroke="#F3E7CD" stroke-width="2"/>
+            <rect x="74" y="160" width="72" height="175" rx="8" fill="#F3E7CD"/>
+            <rect x="74" y="160" width="72" height="36" rx="8" fill="#E8823A" id="bottleLabelBand"/>
+            <text x="110" y="184" text-anchor="middle" font-family="Anton, sans-serif" font-size="18" fill="#110C08">BUCK'S</text>
+            <text x="110" y="230" text-anchor="middle" font-family="Anton, sans-serif" font-size="22" fill="#110C08" id="bottleLabelTitle">ORIGINAL</text>
+            <text x="110" y="255" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="700" fill="#4A3528">BBQ SAUCE</text>
+            <text x="110" y="315" text-anchor="middle" font-family="Inter, sans-serif" font-size="9" fill="#4A3528">12 OZ (340G)</text>
+          </svg>
+        </div>
+
+        <button class="hero-arrow next" id="heroNext" aria-label="Next flavor">&#8594;</button>
+      </div>
+
+      <div class="hero-bottom">
+        <p class="hero-subtitle" id="heroSubtitle">Rich, smoky, and balanced with real ingredients. Crafted for ribs, wings, and everything off the grill.</p>
+        <a href="shop.html" class="btn-pill btn-accent">SHOP NOW</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <span class="brand-name">BUCK'S SAUCE</span>
+        <p>Bold, clean-label BBQ sauces made in small batches with zero shortcuts.</p>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="shop.html">Shop</a>
+        <a href="#story">Our Story</a>
+        <a href="#reviews">Reviews</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Buck's Sauce Co. All rights reserved.</span>
+    </div>
+  </footer>
+</body>
+</html>

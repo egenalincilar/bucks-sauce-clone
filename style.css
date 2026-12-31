@@ -250,6 +250,94 @@ a {
 .menu-drawer.open .drawer-link:nth-child(4) { transition-delay: 0.24s; }
 .menu-drawer.open .drawer-link:nth-child(5) { transition-delay: 0.30s; }
 
+/* Scroll Progress Bar */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0%;
+  background: linear-gradient(90deg, var(--accent), var(--cream));
+  z-index: 100;
+  transition: width 0.08s linear;
+}
+
+/* Custom Cursor Glow */
+.cursor-glow {
+  position: fixed;
+  width: 26px;
+  height: 26px;
+  border: 1.5px solid var(--accent);
+  border-radius: 50%;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  transition: width 0.2s ease, height 0.2s ease, background-color 0.2s ease, opacity 0.2s ease;
+  z-index: 99;
+  opacity: 0;
+}
+
+.cursor-glow.active {
+  opacity: 0.85;
+}
+
+.cursor-glow.hovering {
+  width: 44px;
+  height: 44px;
+  background-color: rgba(232, 130, 58, 0.16);
+}
+
+/* Flavor Ambient Aura & Pop */
+.hero-aura {
+  position: absolute;
+  width: min(460px, 80vw);
+  height: min(460px, 80vw);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(232, 130, 58, 0.28) 0%, transparent 70%);
+  filter: blur(28px);
+  pointer-events: none;
+  z-index: 0;
+  transition: background 0.45s ease;
+}
+
+@keyframes bottlePop {
+  0% { transform: scale(0.86) rotate(-6deg); opacity: 0.4; }
+  60% { transform: scale(1.06) rotate(2deg); opacity: 1; }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+.bottle-pop {
+  animation: bottlePop 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Card Spotlight & 3D Tilt */
+.product-card,
+.story-card,
+.callout-card {
+  position: relative;
+  overflow: hidden;
+  will-change: transform;
+}
+
+.product-card::before,
+.callout-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%), rgba(243, 231, 205, 0.12), transparent 65%);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  pointer-events: none;
+}
+
+.product-card:hover::before,
+.callout-card:hover::before {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .cursor-glow { display: none; }
+}
+
 .outline-text {
   font-family: 'Anton', sans-serif;
   font-size: clamp(3.5rem, 10vw, 8.5rem);

@@ -84,6 +84,17 @@ function renderFlavor(index) {
   if (titleEl) {
     titleEl.textContent = f.name.split(" ")[0];
   }
+
+  const aura = document.querySelector(".hero-aura");
+  if (aura) {
+    aura.style.background = `radial-gradient(circle, ${f.color}48 0%, transparent 70%)`;
+  }
+  const showcase = document.getElementById("bottleShowcase");
+  if (showcase) {
+    showcase.classList.remove("bottle-pop");
+    void showcase.offsetWidth;
+    showcase.classList.add("bottle-pop");
+  }
 }
 
 function renderReview(index) {
@@ -255,4 +266,65 @@ document.addEventListener("DOMContentLoaded", () => {
     }
     drawEmbers();
   }
+
+  // Hero ambient aura
+  if (heroSection && !heroSection.querySelector(".hero-aura")) {
+    const aura = document.createElement("div");
+    aura.className = "hero-aura";
+    heroSection.insertBefore(aura, heroSection.firstChild);
+  }
+
+  // Top scroll progress bar
+  const progressBar = document.createElement("div");
+  progressBar.className = "scroll-progress";
+  document.body.appendChild(progressBar);
+  window.addEventListener("scroll", () => {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = max > 0 ? (window.scrollY / max) * 100 : 0;
+    progressBar.style.width = `${pct}%`;
+  });
+
+  // Custom glowing cursor
+  const cursor = document.createElement("div");
+  cursor.className = "cursor-glow";
+  document.body.appendChild(cursor);
+  window.addEventListener("mousemove", (e) => {
+    cursor.classList.add("active");
+    cursor.style.left = `${e.clientX}px`;
+    cursor.style.top = `${e.clientY}px`;
+  });
+  document.querySelectorAll("a, button, .product-card, .story-card").forEach((el) => {
+    el.addEventListener("mouseenter", () => cursor.classList.add("hovering"));
+    el.addEventListener("mouseleave", () => cursor.classList.remove("hovering"));
+  });
+
+  // Card 3D tilt + spotlight sheen
+  document.querySelectorAll(".product-card, .callout-card, .story-card").forEach((card) => {
+    card.addEventListener("mousemove", (e) => {
+      const r = card.getBoundingClientRect();
+      const x = e.clientX - r.left;
+      const y = e.clientY - r.top;
+      card.style.setProperty("--mx", `${x}px`);
+      card.style.setProperty("--my", `${y}px`);
+      const rx = ((y / r.height) - 0.5) * -8;
+      const ry = ((x / r.width) - 0.5) * 8;
+      card.style.transform = `perspective(700px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-4px)`;
+    });
+    card.addEventListener("mouseleave", () => {
+      card.style.transform = "";
+    });
+  });
+
+  // Magnetic pill buttons
+  document.querySelectorAll(".btn-pill").forEach((btn) => {
+    btn.addEventListener("mousemove", (e) => {
+      const r = btn.getBoundingClientRect();
+      const dx = (e.clientX - r.left - r.width / 2) * 0.22;
+      const dy = (e.clientY - r.top - r.height / 2) * 0.22;
+      btn.style.transform = `translate(${dx}px, ${dy}px)`;
+    });
+    btn.addEventListener("mouseleave", () => {
+      btn.style.transform = "";
+    });
+  });
 });

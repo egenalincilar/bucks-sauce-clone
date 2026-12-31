@@ -180,4 +180,79 @@ document.addEventListener("DOMContentLoaded", () => {
       });
     });
   });
+
+  // Scroll reveal animations
+  const revealTargets = document.querySelectorAll(".callout-card, .product-card, .story-card, .review-box");
+  revealTargets.forEach((el) => el.classList.add("reveal"));
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+    revealTargets.forEach((el) => observer.observe(el));
+  } else {
+    revealTargets.forEach((el) => el.classList.add("visible"));
+  }
+
+  // Interactive 3D tilt on hero bottle
+  const heroSection = document.getElementById("heroSection");
+  const bottleBox = document.getElementById("bottleShowcase");
+  if (heroSection && bottleBox) {
+    heroSection.addEventListener("mousemove", (e) => {
+      const rect = heroSection.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width - 0.5;
+      const y = (e.clientY - rect.top) / rect.height - 0.5;
+      bottleBox.style.transform = `perspective(700px) rotateY(${x * 16}deg) rotateX(${-y * 12}deg)`;
+    });
+    heroSection.addEventListener("mouseleave", () => {
+      bottleBox.style.transform = "";
+    });
+  }
+
+  // Glowing ember particles canvas in hero
+  const canvas = document.getElementById("heroCanvas");
+  if (canvas) {
+    const ctx = canvas.getContext("2d");
+    const embers = Array.from({ length: 28 }, () => ({
+      x: Math.random(),
+      y: Math.random(),
+      r: Math.random() * 2.4 + 0.8,
+      speed: Math.random() * 0.0014 + 0.0005,
+      alpha: Math.random() * 0.5 + 0.15
+    }));
+
+    function resizeCanvas() {
+      canvas.width = canvas.offsetWidth;
+      canvas.height = canvas.offsetHeight;
+    }
+    resizeCanvas();
+    window.addEventListener("resize", resizeCanvas);
+
+    function drawEmbers() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      const color = flavors[currentFlavorIndex]?.color || "#E8823A";
+      embers.forEach((p) => {
+        p.y -= p.speed;
+        if (p.y < 0) {
+          p.y = 1;
+          p.x = Math.random();
+        }
+        ctx.beginPath();
+        ctx.arc(p.x * canvas.width, p.y * canvas.height, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = color;
+        ctx.globalAlpha = p.alpha;
+        ctx.fill();
+      });
+      ctx.globalAlpha = 1;
+      requestAnimationFrame(drawEmbers);
+    }
+    drawEmbers();
+  }
 });

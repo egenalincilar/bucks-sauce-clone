@@ -114,13 +114,32 @@ a {
   letter-spacing: 0.06em;
   padding: 0.65rem 1.8rem;
   font-size: 1rem;
-  transition: transform 0.2s ease, background-color 0.2s ease;
+  transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.25s ease;
   cursor: pointer;
   border: none;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-pill::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  transform: skewX(-20deg);
+  transition: left 0.5s ease;
+}
+
+.btn-pill:hover::after {
+  left: 140%;
 }
 
 .btn-pill:hover {
   transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(232, 130, 58, 0.28);
 }
 
 .btn-cream {

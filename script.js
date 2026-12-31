@@ -282,6 +282,11 @@ document.addEventListener("DOMContentLoaded", () => {
     const max = document.documentElement.scrollHeight - window.innerHeight;
     const pct = max > 0 ? (window.scrollY / max) * 100 : 0;
     progressBar.style.width = `${pct}%`;
+
+    const bgText = document.querySelector(".hero-bg-text");
+    if (bgText && window.scrollY < 700) {
+      bgText.style.transform = `translateY(${window.scrollY * 0.14}px)`;
+    }
   });
 
   // Custom glowing cursor

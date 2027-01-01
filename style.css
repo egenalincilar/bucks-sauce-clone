@@ -360,6 +360,23 @@ a {
   animation: bottlePop 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+@keyframes textSwitchIn {
+  0% { opacity: 0; transform: translateY(28px) scale(0.92); filter: blur(4px); }
+  100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+}
+
+.text-switch .outline-text {
+  animation: textSwitchIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.text-switch .solid-text {
+  animation: textSwitchIn 0.52s cubic-bezier(0.22, 1, 0.36, 1) 0.06s both;
+}
+
+.subtitle-switch {
+  animation: textSwitchIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+}
+
 /* Card Spotlight & 3D Tilt */
 .product-card,
 .story-card,

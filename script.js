@@ -97,6 +97,18 @@ function renderFlavor(index) {
     void showcase.offsetWidth;
     showcase.classList.add("bottle-pop");
   }
+
+  const bgText = document.querySelector(".hero-bg-text");
+  if (bgText) {
+    bgText.classList.remove("text-switch");
+    void bgText.offsetWidth;
+    bgText.classList.add("text-switch");
+  }
+  if (subEl) {
+    subEl.classList.remove("subtitle-switch");
+    void subEl.offsetWidth;
+    subEl.classList.add("subtitle-switch");
+  }
 }
 
 function renderReview(index) {
